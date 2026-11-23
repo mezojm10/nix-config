@@ -128,10 +128,12 @@ in {
       # APPLICATIONS
       # nixpkgs dropped `stremio` along with qt5 webengine; this is its
       # replacement Linux shell. Hookshot Builder wraps the upstream AppImage;
-      # it builds the game locally from the user's own dump.
+      # it builds the game locally from the user's own dump. PS5Upload wraps the
+      # upstream AppImage to manage a jailbroken PS5 over the network.
       environment.systemPackages = [
         pkgs.stremio-linux-shell
         inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.hookshot
+        inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.ps5upload
       ];
 
       # GRAPHICS
