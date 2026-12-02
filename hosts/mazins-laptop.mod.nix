@@ -89,8 +89,9 @@ in {
       # Battery conservation/charge thresholds are managed from Noctalia's
       # Control Center Power tab through UPower; no powerdevil needed.
 
-      # Power button and battery lid-close suspend then hibernate after
-      # HibernateDelaySec; closing the lid on AC (or while docked) does nothing.
+      # On external power the lid switch is ignored, so the machine stays up
+      # as a headless server and Tailscale and Rex stay reachable. On battery
+      # the lid still suspends, then hibernates after HibernateDelaySec.
       services.logind.settings.Login = {
         HandleLidSwitch = "suspend-then-hibernate";
         HandleLidSwitchExternalPower = "ignore";
