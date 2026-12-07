@@ -1,5 +1,11 @@
 {...}: {
-  flake.homeModules.shell = {pkgs, ...}: {
+  flake.homeModules.shell = {
+    lib,
+    pkgs,
+    ...
+  }: let
+    inherit (lib.strings) concatMapStrings;
+  in {
     # Shell aliases
     home.shellAliases = {
       cat = "bat";
@@ -82,6 +88,107 @@
       enableZshIntegration = true;
       settings = {
         add_newline = false;
+
+        # Starship's default `$all` renders the git modules directly and never
+        # `$vcs`, so spell out the default module order with the per-VCS
+        # modules replaced by `$vcs`.
+        format = concatMapStrings (module: "$" + module) [
+          "username"
+          "hostname"
+          "localip"
+          "shlvl"
+          "singularity"
+          "kubernetes"
+          "nats"
+          "directory"
+          "vcsh"
+          "vcs"
+          "docker_context"
+          "package"
+          "bun"
+          "c"
+          "cmake"
+          "cobol"
+          "cpp"
+          "daml"
+          "dart"
+          "deno"
+          "dotnet"
+          "elixir"
+          "elm"
+          "erlang"
+          "fennel"
+          "fortran"
+          "gleam"
+          "golang"
+          "gradle"
+          "haskell"
+          "haxe"
+          "helm"
+          "java"
+          "julia"
+          "kotlin"
+          "lua"
+          "maven"
+          "mojo"
+          "nim"
+          "nodejs"
+          "ocaml"
+          "odin"
+          "opa"
+          "perl"
+          "php"
+          "pulumi"
+          "purescript"
+          "python"
+          "quarto"
+          "raku"
+          "rlang"
+          "red"
+          "ruby"
+          "rust"
+          "scala"
+          "solidity"
+          "swift"
+          "terraform"
+          "typst"
+          "vlang"
+          "vagrant"
+          "xmake"
+          "zig"
+          "buf"
+          "guix_shell"
+          "nix_shell"
+          "conda"
+          "pixi"
+          "meson"
+          "spack"
+          "memory_usage"
+          "aws"
+          "gcloud"
+          "openstack"
+          "azure"
+          "direnv"
+          "env_var"
+          "mise"
+          "crystal"
+          "custom"
+          "sudo"
+          "cmd_duration"
+          "line_break"
+          "jobs"
+          "battery"
+          "time"
+          "status"
+          "container"
+          "netns"
+          "os"
+          "shell"
+          "character"
+        ];
+
+        # Prefer jj over git in colocated repos.
+        vcs.order = ["jj" "git" "hg" "pijul" "fossil"];
       };
     };
 
