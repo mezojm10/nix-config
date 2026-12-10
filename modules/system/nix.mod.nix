@@ -1,8 +1,24 @@
-{...}: {
+{lib, ...}: let
+  inherit (lib.lists) singleton;
+in {
   flake.darwinModules.nix = {...}: {
-    # Nix itself is installed/managed outside nix-darwin; client settings live
-    # in the flake's `nixConfig` instead.
+    # Nix itself is installed/managed outside nix-darwin (Determinate Nix).
     nix.enable = false;
+
+    # Determinate owns /etc/nix/nix.conf and `!include`s nix.custom.conf for
+    # local additions. Substituters have to be configured daemon-side: as an
+    # untrusted user, a flake's `nixConfig` substituters and keys get ignored.
+    environment.etc."nix/nix.custom.conf" = {
+      # The installer-written original, so activation can take it over.
+      knownSha256Hashes = singleton "5657556220c3a0cf57b4c079f48844a5b7993a726026a7407808167bf40d957b";
+      text = /* conf */ ''
+        experimental-features = nix-command flakes pipe-operators
+
+        # Autolith's prebuilt image.
+        extra-substituters = https://symbolics.cachix.org
+        extra-trusted-public-keys = symbolics.cachix.org-1:Wdgpxequ4fzP4FAckIf4MqMG9OpNxWz6CttNwiGf4AI=
+      '';
+    };
   };
 
   flake.nixosModules.nix = {...}: {

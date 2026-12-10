@@ -34,12 +34,8 @@
     # Autolith: the live, self-modifying Lisp agent. Kept on its own pinned
     # nixpkgs so the symbolics.cachix.org cache serves the prebuilt image
     # instead of rebuilding SBCL and Quicklisp against this flake's nixpkgs.
+    # The cache itself is configured in modules/system/nix.mod.nix.
     autolith.url = "github:lambda-symbolics/autolith";
-  };
-
-  nixConfig = {
-    extra-substituters = ["https://symbolics.cachix.org"];
-    extra-trusted-public-keys = ["symbolics.cachix.org-1:Wdgpxequ4fzP4FAckIf4MqMG9OpNxWz6CttNwiGf4AI="];
   };
 
   outputs = inputs:
