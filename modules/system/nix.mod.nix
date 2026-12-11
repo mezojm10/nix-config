@@ -27,6 +27,12 @@ in {
 
     nix.settings.trusted-users = ["@wheel"];
 
+    # Autolith's prebuilt image, the same cache the darwin module registers.
+    # Daemon-side rather than accept-flake-config, so no other flake's
+    # declared substituters become trusted implicitly.
+    nix.settings.extra-substituters = ["https://symbolics.cachix.org"];
+    nix.settings.extra-trusted-public-keys = ["symbolics.cachix.org-1:Wdgpxequ4fzP4FAckIf4MqMG9OpNxWz6CttNwiGf4AI="];
+
     # Weekly garbage collection, keeping generations from the last month.
     nix.gc = {
       automatic = true;
