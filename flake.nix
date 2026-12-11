@@ -19,13 +19,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Steam client plugin framework; the steam-notify plugin under
-    # dotfiles/millennium forwards Steam's own toasts to the system daemon.
-    millennium = {
-      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Rex terminal multiplexer. The snapshot channel matches the Rex Beta app
     # on the Mac, which connects to the laptop's server.
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";

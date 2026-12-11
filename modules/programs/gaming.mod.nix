@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   ...
 }: let
@@ -10,7 +9,6 @@
 in {
   flake.nixosModules.gaming = {pkgs, ...}: {
     nixpkgs.allowedUnfreePackages = ["steam" "steam-unwrapped"];
-    nixpkgs.overlays = [inputs.millennium.overlays.default];
 
     environment.systemPackages = let
       # Both panels are 1920x1080; change these two for another display.
@@ -84,7 +82,15 @@ in {
 
     programs.steam = {
       enable = true;
-      package = pkgs.millennium-steam;
+        package = pkgs.steam.override {
+          extraLibraries = libs: [pkgs.millennium pkgs.openssl];
+          extraEnv.MILLENNIUM_RUNTIME_PATH_X64 = "${pkgs.millennium}/lib/libmillennium_x64.so";
+          extraProfile = ''
+            ln -sf ${pkgs.millennium}/lib/libmillennium_bootstrap_hhx64.so "$HOME/.local/share/Steam/ubuntu12_64/libXtst.so.6"
+            mkdir -p "$HOME/.local/share/Steam/steamrt64"
+            ln -sf ${pkgs.millennium}/lib/libmillennium_bootstrap_x64.so "$HOME/.local/share/Steam/steamrt64/libXtst.so.6"
+          '';
+        };
 
       # Games run with the system PATH, which does not include the user
       # profile where home-manager installs MangoHud. libnotify is here so the
