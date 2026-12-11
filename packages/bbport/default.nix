@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchgit,
+  fetchFromGitHub,
   bash,
   cmake,
   coreutils,
@@ -41,6 +42,22 @@
   hicolor-icon-theme,
   librsvg,
 }:
+let
+  # nixpkgs bumped magic-enum 0.9.8 -> 0.10.0, whose static_assert rejects
+  # enums with named values outside the default [-128, 128] scan range.
+  # yharnam-pc 2.3.2 names PM4ItOpcode values up to 0x9D and the shader
+  # Opcode enums run far higher, so the GPU build fails to compile. 0.9.8
+  # returned empty names there; pin it until upstream adapts.
+  magic-enum_0_9_8 = magic-enum.overrideAttrs (_: {
+    version = "0.9.8";
+    src = fetchFromGitHub {
+      owner = "Neargye";
+      repo = "magic_enum";
+      tag = "v0.9.8";
+      hash = "sha256-P26B9vEdvqmy8RO22EGbpKbuQTgosLJbdCJ5efTYA4U=";
+    };
+  });
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "bbport";
   version = "2.3.2";
@@ -66,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-loader
     fmt
     boost
-    magic-enum
+    magic-enum_0_9_8
     robin-map
     vulkan-memory-allocator
     xxhash
