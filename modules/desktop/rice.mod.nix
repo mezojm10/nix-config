@@ -1,5 +1,5 @@
 {lib, ...}: let
-  inherit (lib.meta) getExe;
+  inherit (lib.meta) getExe getExe';
   inherit (lib.modules) mkIf;
 in {
   flake.homeModules.rice = {
@@ -52,7 +52,7 @@ in {
         ELECTRON_OZONE_PLATFORM_HINT = "auto";
         GDK_BACKEND = "wayland,x11";
         QT_QPA_PLATFORM = "wayland";
-        TERMINAL = getExe pkgs.ghostty;
+        TERMINAL = getExe' pkgs.foot "footclient";
         XCURSOR_SIZE = "24";
         XCURSOR_THEME = "Bibata-Modern-Ice";
       };

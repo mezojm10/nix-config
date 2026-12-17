@@ -4,6 +4,7 @@
       # Spawned directly from niri binds and startup.
       brightnessctl
       ddcutil
+        foot
       ghostty
       playerctl
       wl-clipboard
