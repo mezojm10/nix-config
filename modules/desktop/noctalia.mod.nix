@@ -49,7 +49,7 @@ in {
 
             templates = {
               enable_builtin_templates = true;
-              builtin_ids = ["gtk3" "gtk4" "ghostty" "helix" "kcolorscheme" "niri"];
+                builtin_ids = ["foot" "gtk3" "gtk4" "ghostty" "helix" "kcolorscheme" "niri"];
             };
           };
 
