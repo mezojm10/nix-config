@@ -20,22 +20,20 @@
       useNautilus = false;
     };
 
-    # Noctalia's polkit agent handles authentication prompts; only the daemon
-    # needs to be enabled here.
+      # Dux's built-in polkit agent handles authentication prompts; only the
+      # daemon needs to be enabled here.
     security.polkit.enable = true;
 
-    # Lets Noctalia write the GNOME interface keys that GTK apps and the
-    # desktop portal read (theme, colour scheme and icon theme).
+      # Lets Dux write the GNOME interface keys that GTK apps and the
+      # desktop portal read (theme, colour scheme and icon theme).
     programs.dconf.enable = true;
 
-    # Noctalia's screen recorder plugin records through gpu-screen-recorder's
-    # KMS capture. Its gsr-kms-server needs CAP_SYS_ADMIN, which this provides
-    # as a setcap wrapper instead of prompting through pkexec on every
-    # recording.
+      # gpu-screen-recorder records through KMS capture. Its gsr-kms-server
+      # needs CAP_SYS_ADMIN, which this provides as a setcap wrapper instead
+      # of prompting through pkexec on every recording.
     programs.gpu-screen-recorder.enable = true;
 
-    # Battery and power information for the Noctalia bar.
-    services.upower.enable = true;
+      # Battery and power information for the Dux bar.
 
     # The login manager is Airlock on greetd; see `modules/desktop/airlock.mod.nix`.
   };

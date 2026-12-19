@@ -86,8 +86,8 @@ in {
       systemd.sleep.settings.Sleep.HibernateDelaySec = "30min";
 
       # POWER
-      # Battery conservation/charge thresholds are managed from Noctalia's
-      # Control Center Power tab through UPower; no powerdevil needed.
+        # Battery conservation/charge thresholds are managed from the
+        # shell's Control Center through UPower; no powerdevil needed.
 
       # On external power the lid switch is ignored, so the machine stays up
       # as a headless server and Tailscale and Rex stay reachable. On battery
@@ -181,7 +181,7 @@ in {
 
       # DDC/CI for the external monitor's brightness. brightnessctl only reaches
       # the internal panel's EC backlight, which is off while the AOC is
-      # connected; the Noctalia shell sets VCP 10 over ddcutil instead.
+        # connected; the Dux shell sets VCP 10 over ddcutil instead.
       hardware.i2c.enable = true;
 
       # DISPLAYS

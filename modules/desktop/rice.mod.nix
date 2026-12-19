@@ -9,9 +9,9 @@ in {
     ...
   }: {
     config = mkIf pkgs.stdenv.hostPlatform.isLinux {
-      # Noctalia's GTK templates write ~/.config/gtk-{3,4}.0/noctalia.css and
-      # import it from gtk.css on top of adw-gtk3, so GTK apps follow the
-      # shell. Leave gtk.css unmanaged here so the apply hook can rewrite it.
+        # GTK apps follow the shell through the dank-colors.css files Dux
+        # regenerates on every theme change; the gtk.css files below carry
+        # the import that marks them as opted in.
       gtk = {
         enable = true;
 
@@ -38,6 +38,16 @@ in {
           size = 24;
         };
       };
+
+        # Dux treats a gtk.css carrying the dank-colors import as opted in,
+        # including one symlinked from home-manager, and keeps adw-gtk3 and
+        # the GNOME accent colour in sync without rewriting the file.
+        xdg.configFile."gtk-3.0/gtk.css".text = /* css */ ''
+          @import url("dank-colors.css");
+        '';
+        xdg.configFile."gtk-4.0/gtk.css".text = /* css */ ''
+          @import url("dank-colors.css");
+        '';
 
       home.pointerCursor = {
         enable = true;
@@ -68,10 +78,10 @@ in {
         run mkdir -p "$HOME/Pictures/Screenshots"
       '';
 
-      # qtengine reads the KColorScheme and widget style that Noctalia writes
-      # on every scheme change, so Qt apps follow the shell. No `style.name`,
-      # because the QT_STYLE_OVERRIDE it sets also becomes the Qt Quick
-      # Controls style and crashes Kirigami apps such as System Settings.
+        # qtengine reads the color scheme and widget style that Dux writes on
+        # every theme change, so Qt apps follow the shell. No `style.name`,
+        # because the QT_STYLE_OVERRIDE it sets also becomes the Qt Quick
+        # Controls style and crashes Kirigami apps such as System Settings.
       qt = {
         enable = true;
 
@@ -80,42 +90,12 @@ in {
           package = [pkgs.qtengine pkgs.darkly];
         };
 
-        # KDE apps read fonts and icons from kdeglobals; qtengine supplies their
-        # palette from the KColorScheme Noctalia writes.
-        kde.settings.kdeglobals = {
-          General.ColorScheme = "noctalia";
-          General.font = "Inter,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1";
-          Icons.Theme = "Papirus-Dark";
-        };
-      };
-
-      # qtengine reads the KColorScheme path from its own JSON config, not from
-      # kdeglobals. Point it at the scheme Noctalia writes so Qt apps follow the
-      # shell without retaining the old caelestia.colors file.
-      xdg.configFile."qtengine/config.json".source = (pkgs.formats.json {}).generate "qtengine-config.json" {
-        theme = {
-          colorScheme = "${config.home.homeDirectory}/.local/share/color-schemes/noctalia.colors";
-          iconTheme = "Papirus-Dark";
-          style = "Darkly";
-
-          font = {
-            family = "Sans Serif";
-            size = 12;
-            weight = -1;
+          # KDE apps read fonts and icons from kdeglobals; qtengine supplies
+          # their palette from the color scheme Dux manages.
+          kde.settings.kdeglobals = {
+            General.font = "Inter,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1";
+            Icons.Theme = "Papirus-Dark";
           };
-
-          fontFixed = {
-            family = "Monospace";
-            size = 12;
-            weight = -1;
-          };
-        };
-
-        misc = {
-          menusHaveIcons = true;
-          singleClickActivate = false;
-          shortcutsForContextMenus = true;
-        };
       };
 
       # Link the repo copies instead of copying them into the store, so edits
@@ -126,7 +106,7 @@ in {
         enable = true;
 
         settings = {
-          theme = "noctalia";
+            theme = "dankcolors";
           font-family = "JetBrainsMono Nerd Font";
           font-size = 11;
           background-opacity = 0.94;

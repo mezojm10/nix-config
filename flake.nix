@@ -12,6 +12,13 @@
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
     zen-browser.inputs.home-manager.follows = "home-manager";
 
+      # Dux Modular Shell (formerly DankMaterialShell): the Wayland desktop
+      # shell. The `stable` branch tracks the latest tagged release.
+      dms = {
+        url = "github:duxlabs-dev/dux-shell/stable";
+        inputs.nixpkgs.follows = "nixpkgs";
+      };
+
     # Apple Music desktop client. Upstream packages the signed release binary;
     # there is no nixpkgs package yet.
     sidra = {

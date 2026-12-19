@@ -1,5 +1,6 @@
-// Tokyo Night rice for niri.
-// Palette: https://github.com/folke/tokyonight.nvim (night variant)
+// niri config. The hardcoded colors below are the Tokyo Night fallback
+// (https://github.com/folke/tokyonight.nvim, night variant); Dux overrides
+// them through the dms/*.kdl includes at the bottom once it writes them.
 
 input {
     keyboard {
@@ -33,7 +34,7 @@ input {
 
 layout {
     gaps 8
-    background-color "#16161e"
+    background-color "transparent"
     center-focused-column "on-overflow"
     always-center-single-column
 
@@ -67,7 +68,7 @@ layout {
 prefer-no-csd
 
 debug {
-    // Allows notification actions and window activation from Noctalia.
+// Allows notification actions and window activation from the Dux shell.
     honor-xdg-activation-with-invalid-serial
 }
 
@@ -188,37 +189,18 @@ window-rule {
     open-floating true
 }
 
-// Noctalia's settings window floats at a fixed size.
-window-rule {
-    match app-id=r#"^dev\.noctalia\.Noctalia$"#
-    open-floating true
-    default-column-width { fixed 1080; }
-    default-window-height { fixed 920; }
-}
-
 // ---------------------------------------------------------------- layer rules
 
-// Noctalia publishes blur regions for its own surfaces when niri supports
-// ext-background-effects. Disable xray so the blur samples the content behind
-// the shell instead of the wallpaper.
+// Dux's wallpaper layer for niri's overview; the second rule covers the
+// blurred wallpaper while Blur Layer is enabled. Blur and xray for the
+// shell's own surfaces are managed inside dms/layout.kdl.
 layer-rule {
-    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
-    background-effect {
-        xray false
-    }
+    match namespace="^quickshell$"
+    place-within-backdrop true
 }
 
 layer-rule {
-    match namespace="noctalia-window-switcher"
-    background-effect {
-        blur true
-        xray false
-    }
-}
-
-// Noctalia's blurred wallpaper layer for niri's overview.
-layer-rule {
-    match namespace="^noctalia-backdrop"
+    match namespace="dms:blurwallpaper"
     place-within-backdrop true
 }
 
@@ -229,14 +211,14 @@ binds {
 
     // Applications
     Mod+Return hotkey-overlay-title="Terminal: Foot" { spawn "foot"; }
-    Mod+Space hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Space hotkey-overlay-title="Launcher" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
     Mod+B hotkey-overlay-title="Browser: Helium" { spawn "helium"; }
     Mod+E hotkey-overlay-title="File manager: Dolphin" { spawn "dolphin"; }
-    Mod+Shift+C hotkey-overlay-title="Clipboard history" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
-    Mod+Escape hotkey-overlay-title="Power menu" { spawn "noctalia" "msg" "panel-toggle" "session"; }
-    Mod+Shift+D hotkey-overlay-title="Control center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
-    Mod+Shift+Comma hotkey-overlay-title="Shell settings" { spawn "noctalia" "msg" "settings-toggle"; }
-    Super+Alt+L hotkey-overlay-title="Lock screen" { spawn "noctalia" "msg" "session" "lock"; }
+    Mod+Shift+C hotkey-overlay-title="Clipboard history" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Mod+Escape hotkey-overlay-title="Power menu" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+Shift+D hotkey-overlay-title="Control center" { spawn "dms" "ipc" "call" "control-center" "toggle"; }
+    Mod+Shift+Comma hotkey-overlay-title="Shell settings" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
+    Super+Alt+L hotkey-overlay-title="Lock screen" { spawn "dms" "ipc" "call" "lock" "lock"; }
 
     // Screenshots (niri's built-in UI, saves and copies to clipboard)
     Print { screenshot; }
@@ -369,18 +351,18 @@ binds {
     Mod+W       { toggle-column-tabbed-display; }
 
     // Media and hardware keys
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }
-    XF86AudioMute        allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn "noctalia" "msg" "mic-mute"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "5"; }
+    XF86AudioMute        allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "dms" "ipc" "call" "mic" "mute"; }
 
-    XF86AudioPlay allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
-    XF86AudioStop allow-when-locked=true { spawn "noctalia" "msg" "media" "stop"; }
-    XF86AudioPrev allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
-    XF86AudioNext allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
+    XF86AudioPlay allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioStop allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "stop"; }
+    XF86AudioPrev allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86AudioNext allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
 
-    XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
 
     // Escape hatch for keyboard-shortcut inhibitors.
     Mod+Shift+Escape { toggle-keyboard-shortcuts-inhibit; }
@@ -390,4 +372,14 @@ binds {
 }
 
 
-include "noctalia.kdl"
+// Dux writes these fragments on theme changes and from its Compositor
+// settings card; `optional=true` keeps niri running before they exist.
+// Keybinds stay hand-maintained in this file, so dms/binds.kdl is left
+// out.
+include optional=true "dms/colors.kdl"
+include optional=true "dms/layout.kdl"
+include optional=true "dms/animations.kdl"
+include optional=true "dms/cursor.kdl"
+include optional=true "dms/outputs.kdl"
+include optional=true "dms/windowrules.kdl"
+include optional=true "dms/wpblur.kdl"
