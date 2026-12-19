@@ -34,6 +34,10 @@ in {
           enable = true;
           restartIfChanged = true;
         };
+
+          # Dux Calendar is the shell's calendar backend; this toggle would
+          # install and poll khal instead.
+          enableCalendarEvents = false;
       };
     };
   };

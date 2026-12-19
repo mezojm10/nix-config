@@ -26,6 +26,13 @@
         inputs.nixpkgs.follows = "nixpkgs";
       };
 
+      # Dux Calendar: Google, CalDAV and iCloud calendars with background
+      # sync; DMS's calendar widgets use it as their backend.
+      dux-calendar = {
+        url = "github:duxlabs-dev/dux-calendar";
+        inputs.nixpkgs.follows = "nixpkgs";
+      };
+
     # Apple Music desktop client. Upstream packages the signed release binary;
     # there is no nixpkgs package yet.
     sidra = {
