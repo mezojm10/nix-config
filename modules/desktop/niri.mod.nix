@@ -35,6 +35,6 @@
 
       # Battery and power information for the Dux bar.
 
-    # The login manager is Airlock on greetd; see `modules/desktop/airlock.mod.nix`.
+      # The login manager is Dux Greeter on greetd; see `modules/desktop/dux-greeter.mod.nix`.
   };
 }

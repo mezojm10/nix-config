@@ -19,6 +19,13 @@
         inputs.nixpkgs.follows = "nixpkgs";
       };
 
+      # Dux Greeter: the greetd greeter sharing the shell's lock-screen
+      # look.
+      dux-greeter = {
+        url = "github:duxlabs-dev/dux-greeter";
+        inputs.nixpkgs.follows = "nixpkgs";
+      };
+
     # Apple Music desktop client. Upstream packages the signed release binary;
     # there is no nixpkgs package yet.
     sidra = {
