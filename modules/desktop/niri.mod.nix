@@ -34,6 +34,7 @@
     programs.gpu-screen-recorder.enable = true;
 
       # Battery and power information for the Dux bar.
+      services.upower.enable = true;
 
       # The login manager is Dux Greeter on greetd; see `modules/desktop/dux-greeter.mod.nix`.
   };
