@@ -18,18 +18,23 @@
       settings.theme = mkIf isLinux "dank16";
     };
 
-    # Dux reads this file (it never rewrites it) and runs the helix
-    # template alongside its built-in matugen templates. The paths must
-    # be literal and absolute.
-    xdg.configFile."matugen/config.toml".text = mkIf isLinux ''
-      [config]
+      # Dux reads this file (it never rewrites it) and runs the helix
+      # template alongside its built-in matugen templates. The paths must
+      # be literal and absolute, and the mkIf has to wrap each whole entry:
+      # guarding only the leaf options still instantiates the configFile
+      # key on darwin, where the xdg merge then reads options that have no
+      # value and the eval fails.
+      xdg.configFile."matugen/config.toml" = mkIf isLinux {
+        text = ''
+          [config]
 
-      [templates.helix]
-      input_path = '${config.home.homeDirectory}/.config/matugen/templates/helix.toml'
-      output_path = '${config.home.homeDirectory}/.config/helix/themes/dank16.toml'
-    '';
+          [templates.helix]
+          input_path = '${config.home.homeDirectory}/.config/matugen/templates/helix.toml'
+          output_path = '${config.home.homeDirectory}/.config/helix/themes/dank16.toml'
+        '';
+      };
 
-    xdg.configFile."matugen/templates/helix.toml".source = mkIf isLinux ./helix-theme.toml;
+      xdg.configFile."matugen/templates/helix.toml" = mkIf isLinux {source = ./helix-theme.toml;};
 
     # Helix falls back to its default theme while the file is missing, so
     # bridge fresh installs with the old Noctalia palette when it is
